@@ -29,12 +29,12 @@ pub mod vault {
         Ok(())
     }
 
-    pub fn lock(ctx: Context<Operations>) -> Result<()>{
+    pub fn lock(ctx: Context<Operations>) -> Result<()> {
         ctx.accounts.lock_vault()?;
         Ok(())
     }
 
-    pub fn unlock(ctx: Context<Operations>) -> Result<()>{
+    pub fn unlock(ctx: Context<Operations>) -> Result<()> {
         ctx.accounts.unlock_vault()?;
         Ok(())
     }

@@ -62,7 +62,6 @@ describe("vault", () => {
     
     await printBalances(provider.connection, userAta.address,vaultAta.address,TOKEN_2022_PROGRAM_ID);
 
-    // Add your test here.
     const tx = await program.methods.initialize(new anchor.BN(100)).accountsPartial({
       user: user.publicKey,
       userAta: userAta.address,
@@ -82,7 +81,6 @@ describe("vault", () => {
 
   // Deposit test
   it("Deposit", async () => { 
-    // Derive vaultPDA and statePDA
     const [statePda] = anchor.web3.PublicKey.findProgramAddressSync(
       [Buffer.from("state"),user.publicKey.toBuffer()],
       program.programId
@@ -127,7 +125,6 @@ describe("vault", () => {
   })
 
   it("Withdraw", async() => {
-      // Derive vaultPDA and statePDA
     const [statePda] = anchor.web3.PublicKey.findProgramAddressSync(
       [Buffer.from("state"),user.publicKey.toBuffer()],
       program.programId
@@ -170,97 +167,6 @@ describe("vault", () => {
     }).rpc();
   await printBalances(provider.connection, userAta.address,vaultAta.address,TOKEN_2022_PROGRAM_ID);
   })
-
-  // it("Lock Vault", async() => {
-  //       // Derive vaultPDA and statePDA
-  //   const [statePda] = anchor.web3.PublicKey.findProgramAddressSync(
-  //     [Buffer.from("state"),user.publicKey.toBuffer()],
-  //     program.programId
-  //   );
-
-  //   const [vaultPDA] = anchor.web3.PublicKey.findProgramAddressSync(
-  //     [Buffer.from("vault"),user.publicKey.toBuffer()],
-  //     program.programId
-  //   );
-
-
-  //   const userAta = await getOrCreateAssociatedTokenAccount(
-  //     provider.connection,
-  //     user.payer,
-  //     mintAccount,
-  //     user.publicKey,
-  //     false,
-  //     "confirmed",
-  //     undefined,
-  //     TOKEN_2022_PROGRAM_ID
-  //   );
-
-    
-  // const vaultAta = await getOrCreateAssociatedTokenAccount(
-  //     provider.connection,
-  //     user.payer,
-  //     mintAccount,
-  //     vaultPDA,
-  //     true,
-  //     "confirmed",
-  //     undefined,
-  //     TOKEN_2022_PROGRAM_ID
-  //   );
-
-  // await printBalances(provider.connection, userAta.address,vaultAta.address,TOKEN_2022_PROGRAM_ID);
-  //   const tx = await program.methods.lock().accounts({
-  //     user: user.publicKey,
-  //     vaultMint: mintAccount,
-  //     tokenProgram: TOKEN_2022_PROGRAM_ID
-  //   }).rpc();
-  // await printBalances(provider.connection, userAta.address,vaultAta.address,TOKEN_2022_PROGRAM_ID);
-  // })
-
-
-  // it("Unlock Vault", async() => {
-  //       // Derive vaultPDA and statePDA
-  //   const [statePda] = anchor.web3.PublicKey.findProgramAddressSync(
-  //     [Buffer.from("state"),user.publicKey.toBuffer()],
-  //     program.programId
-  //   );
-
-  //   const [vaultPDA] = anchor.web3.PublicKey.findProgramAddressSync(
-  //     [Buffer.from("vault"),user.publicKey.toBuffer()],
-  //     program.programId
-  //   );
-
-
-  //   const userAta = await getOrCreateAssociatedTokenAccount(
-  //     provider.connection,
-  //     user.payer,
-  //     mintAccount,
-  //     user.publicKey,
-  //     false,
-  //     "confirmed",
-  //     undefined,
-  //     TOKEN_2022_PROGRAM_ID
-  //   );
-
-    
-  // const vaultAta = await getOrCreateAssociatedTokenAccount(
-  //     provider.connection,
-  //     user.payer,
-  //     mintAccount,
-  //     vaultPDA,
-  //     true,
-  //     "confirmed",
-  //     undefined,
-  //     TOKEN_2022_PROGRAM_ID
-  //   );
-
-  // await printBalances(provider.connection, userAta.address,vaultAta.address,TOKEN_2022_PROGRAM_ID);
-  //   const tx = await program.methods.unlock().accounts({
-  //     user: user.publicKey,
-  //     vaultMint: mintAccount,
-  //     tokenProgram: TOKEN_2022_PROGRAM_ID
-  //   }).rpc();
-  // await printBalances(provider.connection, userAta.address,vaultAta.address,TOKEN_2022_PROGRAM_ID);
-  // })
 });
 
 
